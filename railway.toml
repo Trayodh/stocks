@@ -1,0 +1,11 @@
+[build]
+  command = "npm install && npm run build"
+
+[deploy]
+  startCommand = "npm start"
+  restartPolicyType = "on-failure"
+  restartPolicyMaxRetries = 3
+
+[[services]]
+  name = "indian-stock-market"
+  port = 3000
