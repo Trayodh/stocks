@@ -1,11 +1,8 @@
 [build]
-  command = "npm install && npm run build"
+builder = "NIXPACKS"
+buildCommand = "npm ci && npm run build"
 
 [deploy]
-  startCommand = "npm start"
-  restartPolicyType = "on-failure"
-  restartPolicyMaxRetries = 3
-
-[[services]]
-  name = "indian-stock-market"
-  port = 3000
+startCommand = "node server/index.js"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
